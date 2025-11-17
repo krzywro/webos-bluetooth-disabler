@@ -9,7 +9,10 @@ var
   Item = require('moonstone/Item'),
 	ToggleItem = require('moonstone/ToggleItem');
 
-var scriptPath = "/media/developer/apps/usr/palm/applications/pl.krzywro.webos-bluetooth-disabler/assets/disable-bluetooth.sh";
+var assetPath = "/media/developer/apps/usr/palm/applications/pl.krzywro.webos-bluetooth-disabler/assets/";
+var disableScript = "disable-bluetooth.sh";
+var enableScript = "enable-bluetooth.sh";
+var statusScript = "bluetooth-status.sh";
 var linkPath = "/var/lib/webosbrew/init.d/99-bluetooth-disabler";
 
 module.exports = kind({
@@ -60,7 +63,7 @@ module.exports = kind({
   },
 
   getStatus: function () {
-    this.$.serviceCheck.send({ command: 'systemctl status webos-bluetooth-service.service | sed -n "s/^.*Active:\\s\\(\\S*\\).*$/\\1/p"' });
+    this.$.serviceCheck.send({ command: assetPath + statusScript });
   },
 
   setStatus: function (sender, evt) {
@@ -78,11 +81,11 @@ module.exports = kind({
   },
 
   enableBluetooth: function () {
-    this.$.exec.send({ command: "systemctl start webos-bluetooth-service.service" }); 
+    this.$.exec.send({ command: assetPath + enableScript }); 
   },
 
   disableBluetooth: function () {
-    this.$.exec.send({ command: "systemctl stop webos-bluetooth-service.service" }); 
+    this.$.exec.send({ command: assetPath + disableScript }); 
   },
 
   onAutostartStatusCheck: function (sender, evt) {
@@ -94,7 +97,7 @@ module.exports = kind({
 
   autostartToggle: function () {
     if (this.$.autostart.checked) {
-      this.$.exec.send({ command: 'mkdir -p /var/lib/webosbrew/init.d && ln -sf ' + scriptPath + ' ' + linkPath });
+      this.$.exec.send({ command: 'mkdir -p /var/lib/webosbrew/init.d && ln -sf ' + assetPath + disableScript + ' ' + linkPath });
     } else {
       this.$.exec.send({ command: 'rm -rf ' + linkPath });
     }
