@@ -1,6 +1,6 @@
 {
     "name": "pl.krzywro.webos-bluetooth-disabler",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "main": "frontend/index.js",
     "moduleDir": "frontend",
     "scripts": {
